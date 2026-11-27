@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.autostart-manager" path="/org/gnome/shell/extensions/autostart-manager/">
+    <key name="apps" type="s">
+      <default>'{"version":1,"apps":[]}'</default>
+      <summary>Autostart list</summary>
+      <description>Ordered JSON list: id, enabled, mode (window/minimized/background), args, delay, skipQueue, closeWindow, minimizeMs (0-60000 ms re-minimize time).</description>
+    </key>
+    <key name="initial-delay" type="i">
+      <range min="0" max="600"/>
+      <default>10</default>
+      <summary>Seconds to wait after the session started</summary>
+    </key>
+    <key name="queue-mode" type="s">
+      <choices>
+        <choice value="sequential"/>
+        <choice value="parallel"/>
+      </choices>
+      <default>'sequential'</default>
+      <summary>Launch apps one by one or all at once</summary>
+    </key>
+    <key name="queue-interval" type="i">
+      <range min="0" max="300"/>
+      <default>3</default>
+      <summary>Seconds between two queued launches</summary>
+    </key>
+    <key name="wait-for-previous" type="b">
+      <default>true</default>
+      <summary>Wait for the previous app's window (tray icon in background mode) before the next launch</summary>
+    </key>
+    <key name="wait-timeout" type="i">
+      <range min="1" max="300"/>
+      <default>20</default>
+      <summary>Maximum seconds to wait for a window or tray icon</summary>
+    </key>
+    <key name="skip-running" type="b">
+      <default>true</default>
+      <summary>Do not launch apps that are already running</summary>
+    </key>
+    <key name="window-watch" type="i">
+      <range min="3" max="120"/>
+      <default>20</default>
+      <summary>Seconds to minimize or close new windows after launch</summary>
+    </key>
+    <key name="notify-on-start" type="b">
+      <default>false</default>
+      <summary>Show a notification with "start now" and "skip" before the queue starts</summary>
+    </key>
+    <key name="launch-request" type="i">
+      <default>0</default>
+      <summary>Incremented by the preferences to run the list immediately</summary>
+    </key>
+  </schema>
+</schemalist>

@@ -1,0 +1,36 @@
+# Maintainer: gavnir
+pkgname=gnome-shell-extension-autostart-manager
+pkgver=1.1
+pkgrel=3
+pkgdesc='GNOME Shell extension: ordered, delayed autostart queue with window / minimized / background modes'
+arch=('any')
+url='https://github.com/vgabesz92/gnome-autostart-manager'
+license=('MIT')
+# No versioned constraint: distributions use different epochs (Arch 1:, RaveOS 2:),
+# and a wrong epoch makes pacman pull another distribution's gnome-shell.
+# The supported Shell versions are enforced by shell-version in metadata.json.
+depends=('gnome-shell')
+optdepends=('gnome-shell-extension-appindicator: tray icons for apps started in the background')
+checkdepends=('nodejs')
+source=()
+sha256sums=()
+
+# Build from the checked-out repository (two levels up from packaging/arch/).
+_root="$(realpath "$startdir/../..")"
+_uuid='autostart-manager@gavnir'
+
+check() {
+  cd "$_root"
+  node --test tests/*.test.mjs
+  glib-compile-schemas --strict --dry-run extension/schemas
+}
+
+package() {
+  local d="$pkgdir/usr/share/gnome-shell/extensions/$_uuid"
+  install -dm755 "$d"
+  cp -r --no-preserve=ownership "$_root/extension/." "$d/"
+  rm -rf "$d/schemas"
+  install -Dm644 "$_root/extension/schemas/"*.gschema.xml -t "$pkgdir/usr/share/glib-2.0/schemas/"
+  # MIT carries the copyright line, so the license file has to be installed.
+  install -Dm644 "$_root/LICENSE" -t "$pkgdir/usr/share/licenses/$pkgname/"
+}

@@ -1,0 +1,11 @@
+{
+  "uuid": "autostart-manager@gavnir",
+  "name": "Autostart Manager",
+  "description": "Telepített alkalmazások automatikus indítása bejelentkezéskor: ablakban, minimalizálva (dock / tálca) vagy háttérben.\nSorrend húzással, várólista időközzel, globális és alkalmazásonkénti késleltetés.\n\nFejlesztő: gavnir",
+  "shell-version": ["50", "51"],
+  "url": "https://github.com/vgabesz92/gnome-autostart-manager",
+  "settings-schema": "org.gnome.shell.extensions.autostart-manager",
+  "gettext-domain": "autostart-manager@gavnir",
+  "session-modes": ["user", "unlock-dialog"],
+  "version-name": "1.1"
+}
